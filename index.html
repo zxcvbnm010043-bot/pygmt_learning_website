@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyGMT：Python 地理空間繪圖利器</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --color-primary: #00796b; /* 核心綠色 */
+            --color-secondary: #004d40; /* 深綠色 */
+            --color-accent: #ff9800; /* 亮橘色/強調色 */
+            --color-background: #f8fcfc; /* 淺背景 */
+            --color-container: #ffffff; /* 容器背景 */
+            --color-text: #2c3e50; /* 深灰藍文字 */
+            --color-code-bg: #e8f8f7; /* 淺青綠程式碼背景 */
+            --color-note-bg: #fffcf4; /* 淺黃備註背景 */
+            --color-note-border: #ff9800; /* 橘色備註邊框 */
+        }
+
+        /* 基本 CSS 樣式，確保可讀性 */
+        body {
+            font-family: 'Noto Sans TC', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7; /* 增加行高以提高舒適度 */
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            font-weight: 300;
+        }
+        .container {
+            max-width: 960px; /* 稍微放大容器寬度 */
+            margin: 50px auto;
+            padding: 40px;
+            background-color: var(--color-container);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* 增加更柔和的陰影 */
+            border-radius: 12px;
+        }
+        h1 {
+            color: var(--color-secondary);
+            font-weight: 700;
+            font-size: 2.2em;
+            border-bottom: 4px solid var(--color-primary);
+            padding-bottom: 12px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: var(--color-primary);
+            font-weight: 700;
+            font-size: 1.6em;
+            margin-top: 40px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        h3 {
+            color: var(--color-secondary);
+            font-weight: 400;
+            font-size: 1.2em;
+            margin-top: 25px;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        a {
+            color: var(--color-accent); /* 連結使用強調色 */
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        a:hover {
+            color: #d88000;
+            text-decoration: underline;
+        }
+        ul {
+            list-style-type: '👉 '; /* 現代風格的列表符號 */
+            margin-left: 20px;
+            padding-left: 10px;
+        }
+        li {
+            margin-bottom: 12px;
+        }
+        /* 程式碼區塊樣式優化 */
+        .code-block {
+            background-color: var(--color-code-bg);
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border-left: 6px solid var(--color-primary); /* 突出的左邊框使用主題色 */
+            margin-top: 20px;
+            margin-bottom: 25px;
+        }
+        .code-block code {
+            display: block; /* 確保 code 內的文字換行 */
+            color: #333;
+        }
+        /* 備註區塊樣式優化 */
+        .note {
+            background-color: var(--color-note-bg);
+            padding: 15px;
+            border-left: 5px solid var(--color-note-border);
+            margin-top: 30px;
+            font-style: italic;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .note strong {
+            color: var(--color-note-border);
+        }
+        /* 關鍵術語強調 */
+        strong {
+            font-weight: 700;
+            color: var(--color-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 PyGMT：Python 地理空間繪圖利器</h1>
+        <p>一個為地球科學家打造，將強大 GMT 功能引入 Python 的介面。</p>
+        
+        <h2>🧐 PyGMT 是什麼？</h2>
+        <p>PyGMT 是一個<strong>開源 Python 庫</strong>，它為著名的 <strong>Generic Mapping Tools (GMT)</strong> 提供了 Python 接口。</p>
+        <p>GMT 是一個在地球科學領域廣泛使用的命令行工具集，而 PyGMT 的目標是：</p>
+        <ul>
+            <li>讓 GMT 的功能對 Python 用戶更友好。</li>
+            <li>將數據處理和繪圖流程整合到 Python 環境中。</li>
+            <li>輕鬆製作出<strong>出版品質 (Publication-Quality)</strong> 的地圖和圖形。</li>
+        </ul>
+
+        <h2>🚀 核心優勢</h2>
+        <ul>
+            <li><strong>Pythonic API:</strong> 使用面向對象的語法，如 <code>fig.coast()</code>，直觀且易於學習。</li>
+            <li><strong>強大的底層:</strong> 繼承 GMT 的所有功能，包括投影、網格處理、色彩映射等。</li>
+            <li><strong>與 Python 生態系統整合:</strong> 可輕鬆搭配 NumPy, Pandas, Xarray 等主流科學計算庫。</li>
+            <li><strong>現代執行模式:</strong> 依賴 GMT 6 的現代模式，大幅簡化繪圖命令。</li>
+        </ul>
+
+        <h2>💡 入門範例：繪製海岸線</h2>
+        <p>以下程式碼展示如何快速繪製台灣周邊的海岸線圖：</p>
+        
+        <div class="code-block">
+            <pre><code>import pygmt
+
+# 1. 建立一個圖 (Figure) 對象
+fig = pygmt.Figure()
+
+# 2. 使用 .coast() 函數繪製海岸線
+fig.coast(
+    # 地圖範圍: [西, 東, 南, 北] 經緯度
+    region=[119, 123, 21, 26],
+    # 投影方式: Mercator 投影，寬度為 10 公分
+    projection="M10c",
+    # 繪製陸地和水域的顏色
+    land="#e0e0e0", # 淺灰色陸地
+    water="skyblue", # 淺藍色水域
+    # 繪製邊框與經緯線
+    frame="a"
+)
+
+# 3. 儲存圖片 (範例將儲存為 PNG 檔)
+# fig.savefig("taiwan_coast.png")
+
+# 4. 在 Jupyter/Colab 環境中顯示圖片
+fig.show()</code></pre>
+        </div>
+        
+        <h2>📚 深入學習 PyGMT 的常用功能</h2>
+
+        <h3>1. 繪製點資料 (Scattering Points) - 使用 `fig.plot()`</h3>
+        <p><code>fig.plot()</code> 是繪製點、線或多邊形的核心函數。它非常適合標記地震、測站或採樣點等位置。</p>
+        <div class="code-block">
+            <pre><code>import pygmt
+import pandas as pd # 常用於載入點資料
+
+# 假設有一份包含緯度 (lon), 經度 (lat), 大小 (size) 的點資料
+data = pd.DataFrame({
+    "lon": [121.56, 120.20, 121.78],
+    "lat": [25.04, 23.00, 24.97],
+    "size": [0.5, 0.8, 0.6] # 圓圈大小 (c) 或顏色 (C)
+})
+
+fig = pygmt.Figure()
+fig.coast(region=[118, 124, 21, 27], projection="M10c", frame="a", land="tan")
+
+# 使用 plot 繪製點資料
+fig.plot(
+    x=data["lon"], # 經度
+    y=data["lat"], # 緯度
+    style="c", # 圓圈 (circle)
+    size=data["size"] + "c", # 設定點的大小 (單位為公分 c)
+    color="red", # 點的顏色
+    pen="1p,black", # 點的邊框
+    label="重要測站" # 可選的圖例標籤
+)
+
+# fig.show()</code></pre>
+        </div>
+
+        <h3>2. 處理網格資料 (Gridding Data) - 使用 `fig.grdimage()` 與 `fig.contour()`</h3>
+        <p>PyGMT 擅長處理網格數據 (如地形、溫度分佈)，並利用 GMT 的網格處理工具 (如 <code>grdsample</code>, <code>grdcut</code>)。最常用的繪圖指令是：</p>
+        <ul>
+            <li><code>fig.grdimage()</code>: 繪製彩色網格圖。</li>
+            <li><code>fig.contour()</code>: 繪製等高線。</li>
+        </ul>
+
+        <div class="code-block">
+            <pre><code># 示範：載入 PyGMT 內建的地球地形網格資料 (Earth Relief)
+fig = pygmt.Figure()
+
+# 1. 取得網格資料 (例如 15 弧秒解析度)
+# 這行程式碼會自動下載資料
+grid = pygmt.datasets.load_earth_relief(resolution="15s", region=[120, 122, 22, 25])
+
+# 2. 建立色彩映射表 (Color Paletter Table, CPT)
+pygmt.makecpt(
+    cmap="topo", # 地形顏色
+    series=[grid.min(), grid.max()] # 顏色範圍
+)
+
+# 3. 繪製彩色地形網格圖
+fig.grdimage(
+    grid=grid,
+    region=[120, 122, 22, 25],
+    projection="M6c",
+    frame=["a", "+t臺灣地形圖"]
+)
+
+# 4. 繪製顏色條 (Colorbar)
+fig.colorbar(frame=["a500f100", "x+lElevation", "y+lm"])
+
+# fig.show()</code></pre>
+        </div>
+
+
+        <div class="note">
+            <strong>注意：</strong> 運行 PyGMT 需要先安裝 **GMT 軟體本身**，然後才能透過 Python 套件管理器 (如 Conda 或 Pip) 安裝 PyGMT 庫。
+        </div>
+
+        <h2>🛠️ 安裝 PyGMT (建議使用 Conda)</h2>
+        <p>最推薦且最簡單的安裝方式是使用 <strong>Conda/Mamba</strong>，它會自動處理 GMT 的依賴：</p>
+        <div class="code-block">
+            <code>conda install -c conda-forge pygmt</code>
+        </div>
+        
+        <p>更多資訊請參考 <a href="https://www.pygmt.org" target="_blank">PyGMT 官方網站</a>。</p>
+
+    </div>
+</body>
+</html>
